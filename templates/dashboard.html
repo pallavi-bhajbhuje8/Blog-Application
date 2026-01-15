@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="fade-in">
+    <div class="dashboard-header mb-5">
+        <h1 class="display-5 fw-bold text-dark mb-2">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </h1>
+        <p class="text-muted">Manage your blog posts</p>
+        <a href="/add" class="btn btn-dark btn-lg mt-3">
+            <i class="fas fa-plus me-2"></i> New Post
+        </a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h6 class="text-muted">Total Posts</h6>
+                    <h3 class="fw-bold">{{ posts|length }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="stat-content">
+                    <h6 class="text-muted">Current User</h6>
+                    <h3 class="fw-bold">{{ session.username }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-circle text-success"></i>
+                </div>
+                <div class="stat-content">
+                    <h6 class="text-muted">Status</h6>
+                    <h3 class="fw-bold text-success">Active</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Posts Table -->
+    <div class="posts-section">
+        <h2 class="section-title mb-4">
+            <i class="fas fa-blog me-2"></i>My Posts
+        </h2>
+
+        <div class="table-card">
+            {% if posts %}
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th class="col-sm-1">#</th>
+                            <th>Title</th>
+                            <th class="col-sm-2 text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in posts %}
+                        <tr class="post-row">
+                            <td><span class="post-number">{{ loop.index }}</span></td>
+                            <td>
+                                <span class="post-title">{{ post[1] }}</span>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="/edit/{{ post[0] }}" class="btn btn-sm btn-outline-dark">
+                                        <i class="fas fa-edit"></i>
+                                        <span>Edit</span>
+                                    </a>
+                                    <a href="/delete/{{ post[0] }}" onclick="return confirmDelete()" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash-alt"></i>
+                                        <span>Delete</span>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <p class="text-muted mt-3">No posts yet. Click <strong>New Post</strong> to add one.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+function confirmDelete() {
+    return confirm("Are you sure you want to delete this post?");
+}
+</script>
+
+{% endblock %}

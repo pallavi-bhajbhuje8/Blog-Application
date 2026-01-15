@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="post-form-container fade-in">
+    <div class="post-form-wrapper">
+        <!-- Header -->
+        <div class="post-form-header">
+            <h1 class="display-5 fw-bold text-dark mb-2">
+                <i class="fas fa-pen-nib me-3"></i>Create New Post
+            </h1>
+            <p class="text-muted">Share your thoughts with the world</p>
+        </div>
+
+        <!-- Form -->
+        <div class="post-card">
+            <form method="POST" class="post-form" novalidate>
+                
+                <!-- Title Field -->
+                <div class="form-group">
+                    <label for="title" class="form-label">
+                        <i class="fas fa-heading"></i>
+                        Post Title
+                    </label>
+                    <input 
+                        type="text" 
+                        id="title"
+                        name="title" 
+                        class="form-control form-control-lg" 
+                        placeholder="Enter an engaging title for your post" 
+                        required>
+                    <small class="form-text">Make it catchy and descriptive (minimum 5 characters)</small>
+                </div>
+
+                <!-- Content Field -->
+                <div class="form-group">
+                    <label for="content" class="form-label">
+                        <i class="fas fa-align-left"></i>
+                        Content
+                    </label>
+                    <textarea 
+                        id="content"
+                        name="content" 
+                        class="form-control form-control-lg post-textarea" 
+                        placeholder="Write your post content here... Share your thoughts, ideas, and insights with your readers."
+                        rows="8"
+                        required></textarea>
+                    <small class="form-text">Write detailed and meaningful content (minimum 20 characters)</small>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-post btn-lg">
+                        <i class="fas fa-check-circle me-2"></i>Publish Post
+                    </button>
+                    <a href="/dashboard" class="btn btn-outline-dark btn-lg">
+                        <i class="fas fa-arrow-left me-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Writing Tips -->
+        <div class="writing-tips">
+            <h6 class="tips-title">
+                <i class="fas fa-lightbulb me-2"></i>Writing Tips
+            </h6>
+            <ul class="tips-list">
+                <li>Start with a compelling headline</li>
+                <li>Structure your content with clear paragraphs</li>
+                <li>Be authentic and express your unique voice</li>
+                <li>Proofread before publishing</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation and visual feedback
+document.querySelectorAll('.form-control').forEach(input => {
+    input.addEventListener('focus', function() {
+        this.parentElement.classList.add('focused');
+    });
+    
+    input.addEventListener('blur', function() {
+        this.parentElement.classList.remove('focused');
+    });
+});
+
+// Character count for content
+const contentArea = document.getElementById('content');
+if (contentArea) {
+    contentArea.addEventListener('input', function() {
+        const charCount = this.value.length;
+        console.log('Characters: ' + charCount);
+    });
+}
+</script>
+{% endblock %}
